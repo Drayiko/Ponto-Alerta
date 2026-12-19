@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}html,body{margin:0}body{font:14px system-ui,sans-serif}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Ponto Alerta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página de apresentação do Ponto Alerta, um aplicativo de alarme e aviso para pegar o ônibus em Feira de Santana. Mostra o conceito e os recursos, tem cadastro e login de demonstração e uma área com planos e recarga simulada do cartão do transporte. Visual em azul-marinho, âmbar e verde-azulado. Projeto acadêmico, parecido com uma landing page de app de transporte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: faixa escura de abertura com o telefone de exemplo; abaixo, seções claras em grade. Marca em azul-marinho, âmbar e verde-azulado. */
+:root {
+  --bg: #F3F5F8; --surface: #FFFFFF; --ink: #14213D; --ink-2: #4A5568; --line: #D9DEE7;
+  --navy: #14213D; --on-navy: #F7F5EF; --on-navy-2: #C9D3E3; --navy-line: #2C3E66;
+  --amber: #F2A900; --on-amber: #14213D;
+  --teal: #0F6E6A; --on-teal: #FFFFFF; --teal-soft: #D7ECEA;
+  --warn: #B4540A; --warn-soft: #FBE7D3; --ok: #1F7A3E; --ok-soft: #DDF1E3; --bad: #B3261E;
+  --font-display: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A111F; --surface: #14213D; --ink: #F2EFE6; --ink-2: #B9C4D8; --line: #2C3E66;
+    --navy: #0B1424; --teal: #5CC8C0; --on-teal: #0B1424; --teal-soft: #17413F;
+    --warn: #F0A25E; --warn-soft: #4A2E14; --ok: #7BD59A; --ok-soft: #173D27; --bad: #FF8A80; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A111F; --surface: #14213D; --ink: #F2EFE6; --ink-2: #B9C4D8; --line: #2C3E66;
+  --navy: #0B1424; --teal: #5CC8C0; --on-teal: #0B1424; --teal-soft: #17413F;
+  --warn: #F0A25E; --warn-soft: #4A2E14; --ok: #7BD59A; --ok-soft: #173D27; --bad: #FF8A80; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-body); margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 600 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+
+/* Aviso e cabeçalho */
+.notice { background: var(--warn-soft); color: var(--ink); font-size: 13px; padding-block: 8px; }
+.notice p { max-width: 1120px; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 20px var(--font-display); text-decoration: none; margin-right: auto; }
+.brand svg { width: 34px; height: 34px; }
+.nav { display: flex; gap: 18px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
+.nav a:hover { color: var(--ink); }
+.acts { display: flex; gap: 8px; align-items: center; }
+.btn { font: 600 15px var(--font-body); border: 1px solid transparent; border-radius: 12px; padding: 10px 16px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--teal); color: var(--on-teal); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.amber { background: var(--amber); color: var(--on-amber); }
+.btn.line-w { background: transparent; color: var(--on-navy); border-color: var(--navy-line); }
+.btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+.btn.sm { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+@media (max-width: 720px) { .nav { display: none; } }
+
+/* Abertura */
+.hero { background: var(--navy); color: var(--on-navy); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding-block: 56px; }
+.hero h1 { font-size: clamp(34px, 5.2vw, 56px); letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero .lead { color: var(--on-navy-2); font-size: 18px; margin-top: 18px; max-width: 52ch; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero .goal { margin-top: 22px; font-size: 14px; color: var(--on-navy-2); max-width: 52ch; }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 40px; } }
+
+.phone { justify-self: center; width: min(100%, 330px); background: var(--bg); border: 8px solid #0B1424; border-radius: 34px; padding: 18px 14px 16px; display: grid; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.35); color: var(--ink); }
+.phone .tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); display: flex; justify-content: space-between; }
+.phone .card { background: var(--navy); color: var(--on-navy); border-radius: 18px; padding: 16px; display: grid; gap: 4px; }
+.phone .card .l { color: var(--on-navy-2); font-size: 13px; }
+.phone .card .t { font: 700 52px/1 var(--font-display); color: var(--amber); font-variant-numeric: tabular-nums; }
+.phone .card .s { font-size: 14px; }
+.phone .card .p { justify-self: start; margin-top: 6px; background: var(--teal-soft); color: #0F6E6A; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.phone .ln { font-size: 12px; color: var(--ink-2); }
+.phone .notif { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 2px; font-size: 13px; }
+.phone .notif b { font-size: 13px; }
+.phone .notif span { color: var(--ink-2); }
+.track { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px; }
+.track svg { display: block; width: 100%; height: auto; }
+
+/* Seções */
+section.blk { padding-block: 64px; }
+section.blk.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.head { display: grid; gap: 10px; max-width: 62ch; margin-bottom: 32px; }
+.head h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.01em; }
+.head p { color: var(--ink-2); }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .cols3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 600px) { .cols3, .cols2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+section.alt .card { background: var(--bg); }
+.card h3 { font-size: 18px; }
+.card p { color: var(--ink-2); font-size: 15px; }
+.ic { width: 40px; height: 40px; border-radius: 12px; background: var(--teal-soft); display: grid; place-items: center; }
+.ic svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 600px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.cmp { border-radius: 16px; padding: 22px; display: grid; gap: 10px; border: 1px solid var(--line); background: var(--surface); }
+.cmp.after { border: 2px solid var(--teal); }
+.cmp h3 { font-size: 18px; }
+.cmp ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+@media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.steps .card::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--on-navy); font: 700 15px var(--font-display); display: grid; place-items: center; }
+.gate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; background: var(--navy); color: var(--on-navy); border-radius: 18px; padding: 28px; }
+.gate p { color: var(--on-navy-2); margin-top: 8px; }
+.gate h2 { font-size: clamp(22px, 3vw, 30px); }
+@media (max-width: 700px) { .gate { grid-template-columns: minmax(0, 1fr); } }
+footer { padding-block: 32px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { display: grid; gap: 6px; }
+
+/* Cadastro e login */
+.authbox { max-width: 440px; margin: 40px auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 16px; }
+.panel h1 { font-size: 28px; }
+.panel .sub { color: var(--ink-2); font-size: 15px; }
+form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field label, .field .lab { font-weight: 600; font-size: 14px; }
+.field .hint { font-size: 13px; color: var(--ink-2); }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"] { font: 400 16px var(--font-body); min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); width: 100%; }
+section.alt input[type="number"] { background: var(--bg); }
+.pw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.check input { width: 20px; height: 20px; accent-color: var(--teal); flex: none; margin-top: 2px; }
+.msg { font-size: 14px; min-height: 20px; }
+.msg.err { color: var(--bad); }
+.msg.ok { color: var(--ok); }
+.alt-link { font-size: 14px; color: var(--ink-2); }
+.alt-link a { color: var(--teal); font-weight: 600; }
+
+/* Área do usuário */
+.area { padding-block: 36px 64px; }
+.area-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.area-head h1 { font-size: clamp(26px, 4vw, 34px); }
+.area-head p { color: var(--ink-2); margin-top: 6px; }
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
+.tabs a { padding: 12px 16px; text-decoration: none; font-weight: 600; color: var(--ink-2); border-bottom: 3px solid transparent; white-space: nowrap; }
+.tabs a[aria-current="page"] { color: var(--teal); border-bottom-color: var(--teal); }
+.appbox { background: var(--teal-soft); border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.appbox p { font-size: 14px; max-width: 62ch; color: var(--ink); }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.plan.cur { border: 2px solid var(--teal); }
+.plan h2 { font-size: 22px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pill { font: 600 12px var(--font-body); padding: 3px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+.plan ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15px; }
+.price { font: 700 20px var(--font-display); }
+.price small { font: 400 13px var(--font-body); color: var(--ink-2); display: block; margin-top: 2px; }
+.cardvis { background: var(--navy); color: var(--on-navy); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
+.cardvis .n { font: 500 22px var(--font-display); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.cardvis .lab { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-navy-2); }
+.cardvis .bal { font: 700 40px/1 var(--font-display); color: var(--amber); font-variant-numeric: tabular-nums; }
+.cardvis .demo { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .08em; background: var(--amber); color: var(--on-amber); border-radius: 6px; padding: 2px 8px; }
+.amounts { display: flex; flex-wrap: wrap; gap: 8px; }
+.amounts .btn { min-height: 44px; }
+.amounts .btn[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.radios { display: grid; gap: 8px; }
+.radios label { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-weight: 500; }
+.radios input { accent-color: var(--teal); width: 18px; height: 18px; }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hist li { display: flex; justify-content: space-between; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.hist b { font-variant-numeric: tabular-nums; }
+.hist .m { color: var(--ink-2); }
+.note { font-size: 13px; color: var(--ink-2); }
+.dl { display: grid; gap: 4px; margin: 0; }
+.dl dt { font-size: 13px; color: var(--ink-2); }
+.dl dd { margin: 0 0 10px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ===== Redesenho da página inicial ===== */
+.hero { position: relative; overflow: hidden; background: radial-gradient(900px 420px at 85% -10%, #2C3E66 0%, transparent 60%), var(--navy); }
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.18)); pointer-events: none; }
+.hero .routes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; padding-block: 64px 96px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.badges span { font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--navy-line); color: var(--on-navy); }
+.quick { position: relative; z-index: 2; margin-top: -56px; }
+.quick .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .quick .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 460px) { .quick .grid { grid-template-columns: minmax(0, 1fr); } }
+.qt { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 6px; text-decoration: none; box-shadow: 0 10px 28px rgba(20,33,61,.12); transition: transform .15s, border-color .15s; }
+.qt:hover { transform: translateY(-3px); border-color: var(--teal); }
+.qt b { font: 700 17px var(--font-display); }
+.qt span.d { font-size: 14px; color: var(--ink-2); }
+.qt .go { font-size: 14px; font-weight: 600; color: var(--teal); margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.stats div { padding: 20px; display: grid; gap: 4px; border-right: 1px solid var(--line); }
+.stats div:last-child { border-right: 0; }
+.stats b { font: 700 34px/1 var(--font-display); color: var(--teal); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 760px) { .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .stats div:nth-child(2) { border-right: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 16px; box-shadow: 0 14px 34px rgba(20,33,61,.1); }
+.calc h3 { font-size: 20px; }
+.calc .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 460px) { .calc .row { grid-template-columns: minmax(0, 1fr); } }
+.calc input[type="time"], .calc input[type="number"] { font: 400 16px var(--font-body); min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); width: 100%; }
+.calc .out { background: var(--navy); color: var(--on-navy); border-radius: 16px; padding: 18px; display: grid; gap: 4px; }
+.calc .out .l { color: var(--on-navy-2); font-size: 13px; }
+.calc .out .t { font: 700 46px/1 var(--font-display); color: var(--amber); font-variant-numeric: tabular-nums; }
+.calc .out .s { font-size: 14px; color: var(--on-navy-2); }
+.ticks { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); }
+.ticks li::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; border-radius: 50%; background: var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230F6E6A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
+.lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .lines { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ln2 { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center; min-width: 0; }
+.ln2 .n { flex: none; min-width: 52px; text-align: center; font: 700 16px var(--font-display); color: #fff; padding: 6px 8px; border-radius: 10px; background: var(--teal); }
+.ln2 .n.a { background: #B4540A; } .ln2 .n.b { background: #14213D; } .ln2 .n.c { background: #6B4FA0; }
+.ln2 span.nm { font-weight: 600; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+.ln2 small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; }
+.feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 600px) { .feat { grid-template-columns: minmax(0, 1fr); } }
+.feat .card { padding: 22px; transition: border-color .15s; }
+.feat .card:hover { border-color: var(--teal); }
+.ic { width: 46px; height: 46px; border-radius: 14px; }
+.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .news { grid-template-columns: minmax(0, 1fr); } }
+.nw { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; align-content: start; }
+.nw .im { height: 120px; display: grid; place-items: center; background: var(--teal-soft); }
+.nw .im.b { background: #FBE7D3; } .nw .im.c { background: #E3E8F3; }
+.nw .im svg { width: 56px; height: 56px; stroke: var(--navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nw .bd { padding: 16px; display: grid; gap: 6px; }
+.nw .tg { font: 600 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+.nw h3 { font-size: 17px; }
+.nw p { color: var(--ink-2); font-size: 14px; }
+.vals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; }
+@media (max-width: 700px) { .vals { grid-template-columns: minmax(0, 1fr); } }
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; }
+.faq summary { cursor: pointer; font-weight: 600; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 700 20px var(--font-display); color: var(--teal); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--ink-2); padding-bottom: 16px; font-size: 15px; }
+.gate { background: linear-gradient(120deg, var(--navy), #1D3260); }
+.fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+@media (max-width: 760px) { .fgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.fgrid h4 { font: 700 14px var(--font-display); color: var(--ink); margin: 0 0 8px; }
+.fgrid a { display: block; text-decoration: none; padding: 3px 0; }
+.fgrid a:hover { color: var(--teal); }
+footer { background: var(--surface); }
+
+.appov { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: env(safe-area-inset-top, 0px); }
+.appov[hidden] { display: none; }
+.appov .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); font-size: 14px; }
+.appov iframe { width: 100%; height: 100%; border: 0; background: var(--bg); }
+</style>
+
+<div class="notice"><div class="wrap"><p><b>Projeto acadêmico.</b> Sem vínculo com a SIU, com a prefeitura ou com o transporte público de Feira de Santana. Contas, planos e recarga são simulados e ficam só neste navegador.</p></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Ponto Alerta, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#14213D"/><rect x="8" y="11" width="24" height="16" rx="5" fill="#F2A900"/><rect x="11" y="14" width="5" height="5" rx="1" fill="#14213D"/><rect x="17.5" y="14" width="5" height="5" rx="1" fill="#14213D"/><rect x="24" y="14" width="5" height="5" rx="1" fill="#14213D"/><circle cx="14" cy="29" r="3" fill="#F7F5EF"/><circle cx="26" cy="29" r="3" fill="#F7F5EF"/></svg>
+      Ponto Alerta
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#calcular">Conceito</a><a href="#recursos">Recursos</a><a href="#linhas">Linhas</a><a href="#valores">Planos</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="acts" id="acts"></div>
+  </div>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<div id="v-home">
+  <section class="hero">
+    <svg class="routes" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#2C3E66" stroke-width="3" stroke-linecap="round"><path d="M-20 420 C 200 380 260 200 520 230 S 860 360 1220 120"/><path d="M-20 140 C 180 180 300 60 520 90 S 900 250 1220 300" stroke="#1F3358"/></g><g fill="#14213D" stroke="#F2A900" stroke-width="3"><circle cx="520" cy="230" r="7"/><circle cx="880" cy="330" r="7"/><circle cx="290" cy="300" r="7"/></g></svg>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--amber)">Feira de Santana · Bahia</p>
+        <h1 style="margin-top:10px">Saia na hora certa. <em>Espere menos</em> no ponto.</h1>
+        <p class="lead">O Ponto Alerta calcula quando você precisa sair de casa para pegar o ônibus e avisa com alarme e notificação. Se o ônibus atrasar, a hora de sair muda sozinha.</p>
+        <div class="cta">
+          <a class="btn amber" href="#cadastro">Criar conta grátis</a>
+          <a class="btn line-w" href="#calcular">Calcular minha hora de sair</a>
+        </div>
+        <div class="badges"><span>Alarme da hora de sair</span><span>Aviso a 2 paradas</span><span>Rotinas de ida e volta</span></div>
+      </div>
+<div class="phone" role="img" aria-label="Exemplo da tela do aplicativo: hora de sair às 06:44, ônibus da linha 003 a 2 paradas do ponto">
+        <div class="tag"><span>06:36</span><span>Exemplo</span></div>
+        <div class="card">
+          <span class="l">Hora de sair</span>
+          <span class="t">06:44</span>
+          <span class="s">Ônibus no ponto às 06:54</span>
+          <span class="p">Ainda dá tempo</span>
+        </div>
+        <p class="ln">Linha 003 · Av. José Falcão → IFBA · caminhada de 8 min</p>
+        <div class="track"><svg viewBox="0 0 300 70" aria-hidden="true">
+          <line x1="14" y1="46" x2="286" y2="46" stroke="#D9DEE7" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="14" cy="46" r="5" fill="#fff" stroke="#4A5568" stroke-width="2"/><circle cx="82" cy="46" r="5" fill="#fff" stroke="#4A5568" stroke-width="2"/>
+          <circle cx="150" cy="46" r="8" fill="#0F6E6A"/><circle cx="218" cy="46" r="5" fill="#fff" stroke="#4A5568" stroke-width="2"/><circle cx="286" cy="46" r="5" fill="#fff" stroke="#4A5568" stroke-width="2"/>
+          <g transform="translate(100 20)"><rect x="-15" y="-9" width="30" height="17" rx="5" fill="#F2A900" stroke="#14213D" stroke-width="1.4"/><rect x="-12" y="-6" width="6" height="5" rx="1" fill="#14213D"/><rect x="-3" y="-6" width="6" height="5" rx="1" fill="#14213D"/><rect x="6" y="-6" width="6" height="5" rx="1" fill="#14213D"/><text x="0" y="5.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#14213D" font-family="Inter, Arial, sans-serif">003</text><circle cx="-8" cy="9" r="2.8" fill="#14213D"/><circle cx="8" cy="9" r="2.8" fill="#14213D"/></g>
+          <text x="150" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" font-family="Inter, Arial, sans-serif">Seu ponto</text>
+        </svg></div>
+        <div class="notif"><b>Hora de sair!</b><span>O ônibus 003 passa no ponto às 06:54. A caminhada leva 8 min.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick" aria-label="Acesso rápido">
+    <div class="wrap"><div class="grid">
+      <a class="qt" href="#calcular"><b>Hora de sair</b><span class="d">Veja na hora quando sair para chegar no horário.</span><span class="go">Calcular →</span></a>
+      <a class="qt" href="#linhas"><b>Linhas e alertas</b><span class="d">Linhas de exemplo e os avisos que você pode seguir.</span><span class="go">Ver linhas →</span></a>
+      <a class="qt" href="#recarga"><b>Recarga do cartão</b><span class="d">Simule a recarga do cartão do transporte (demonstração).</span><span class="go">Recarregar →</span></a>
+      <a class="qt" href="#planos"><b>Planos</b><span class="d">Compare o plano Gratuito e o Premium.</span><span class="go">Ver planos →</span></a>
+    </div></div>
+  </section>
+
+  <section class="blk" id="conceito">
+    <div class="wrap">
+      <div class="stats" aria-label="Metas do projeto">
+        <div><b>30%</b><span>meta de redução na espera no ponto</span></div>
+        <div><b>2</b><span>paradas de antecedência no aviso</span></div>
+        <div><b>20</b><span>rotinas no plano Premium (demo)</span></div>
+        <div><b>0</b><span>cobranças reais: tudo é simulado</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">Metas do projeto, ainda sem resultado medido em campo.</p>
+    </div>
+  </section>
+
+  <section class="blk alt" id="calcular" style="padding-top:56px">
+    <div class="wrap"><div class="split">
+      <div>
+        <p class="eyebrow">Conceito</p>
+        <h2 style="font-size:clamp(26px,3.6vw,36px);margin-top:10px">A hora de sair passa a depender do ônibus, não do palpite.</h2>
+        <p style="color:var(--ink-2);margin-top:12px">Em vez de escolher uma folga de cabeça, você diz a hora em que precisa chegar. O app liga a previsão do ônibus ao tempo que você leva até o ponto e mostra a hora de sair.</p>
+        <ul class="ticks"><li>Caminhada calculada pela sua localização até o ponto mais próximo.</li><li>Margem de segurança de 2 minutos.</li><li>Atraso do ônibus recalcula o horário e avisa.</li></ul>
+      </div>
+      <form class="calc" id="calc" novalidate>
+        <h3>Calcule a sua hora de sair</h3>
+        <div class="row">
+          <div class="field"><label for="c-arr">Preciso chegar às</label><input id="c-arr" type="time" value="07:30"></div>
+          <div class="field"><label for="c-ride">Viagem de ônibus (min)</label><input id="c-ride" type="number" min="1" max="120" value="28"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="c-walk">Caminhada até o ponto (min)</label><input id="c-walk" type="number" min="0" max="60" value="8"></div>
+          <div class="field"><label for="c-late">Atraso do ônibus (min)</label><input id="c-late" type="number" min="0" max="60" value="0"></div>
+        </div>
+        <div class="out" aria-live="polite"><span class="l">Saia de casa às</span><span class="t" id="c-out2">--:--</span><span class="s" id="c-sub">Preencha os campos.</span></div>
+        <p class="note">Cálculo de exemplo: hora de chegar, menos a viagem, o atraso, a caminhada e a margem de 2 minutos. Não usa horários reais.</p>
+      </form>
+    </div></div>
+  </section>
+
+  <section class="blk" id="recursos">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Recursos</p><h2>Tudo o que você precisa entre a porta de casa e o ponto.</h2></div>
+      <div class="feat">
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3 2 6M19 3l3 3"/></svg></span><h3>Alarme da hora de sair</h3><p>Calculado com o horário do ônibus, a sua caminhada até o ponto e uma margem de segurança.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 21a2 2 0 0 0 4 0"/></svg></span><h3>Aviso de aproximação</h3><p>Quando o ônibus está a 2 paradas do seu ponto, você recebe uma notificação para ir até lá.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><h3>Atraso recalculado</h3><p>Se o trânsito atrasar o ônibus, a hora de sair é refeita e o app avisa a mudança.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V8l7-4 7 4v12M9 20v-6h6v6"/></svg></span><h3>Ponto mais próximo</h3><p>A caminhada vem da sua localização atual até o ponto mais próximo da linha escolhida.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14"/></svg></span><h3>Onde está o ônibus</h3><p>Veja a linha com os ônibus em movimento ou o mapa, com o seu ônibus em destaque.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><h3>Alertas de linha</h3><p>Siga as linhas que você usa e receba avisos de desvio de itinerário e de reforço de frota.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk alt" id="linhas">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Linhas</p><h2>Escolha as linhas que você usa e siga os alertas.</h2><p>Lista de exemplo com nomes e números ilustrativos. Em uma parceria, ela viria dos dados oficiais da operação.</p></div>
+      <div class="lines">
+        <div class="ln2"><span class="n">003</span><span class="nm">IFBA Direta<small>Centro ↔ IFBA</small></span></div>
+        <div class="ln2"><span class="n a">010</span><span class="nm">Cidade Nova<small>Terminal ↔ bairro</small></span></div>
+        <div class="ln2"><span class="n b">001</span><span class="nm">Santa Mônica<small>Terminal ↔ bairro</small></span></div>
+        <div class="ln2"><span class="n c">002</span><span class="nm">Tomba<small>Terminal ↔ bairro</small></span></div>
+        <div class="ln2"><span class="n">004</span><span class="nm">Campo Limpo<small>Terminal ↔ bairro</small></span></div>
+        <div class="ln2"><span class="n a">005</span><span class="nm">SIM<small>Terminal ↔ distrito</small></span></div>
+        <div class="ln2"><span class="n b">006</span><span class="nm">Papagaio<small>Terminal ↔ bairro</small></span></div>
+        <div class="ln2"><span class="n c">008</span><span class="nm">Mangabeira<small>Terminal ↔ bairro</small></span></div>
+      </div>
+      <p style="margin-top:18px"><a class="btn ghost" href="#cadastro">Seguir linhas com uma conta</a></p>
+    </div>
+  </section>
+
+  <section class="blk" id="como-funciona">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Como funciona</p><h2>Três passos, e o resto o app faz todo dia.</h2></div>
+      <div class="steps">
+        <div class="card"><h3>Cadastre a rotina</h3><p>Linha, ponto de embarque e a hora em que precisa chegar. Ida e volta, como Casa → IFBA e IFBA → Casa.</p></div>
+        <div class="card"><h3>Deixe o app acompanhar</h3><p>Ele compara a previsão do ônibus com a sua caminhada e escolhe o ônibus que dá tempo de pegar.</p></div>
+        <div class="card"><h3>Saia quando ele avisar</h3><p>Um alarme toca na hora de sair e uma notificação chega quando o ônibus se aproxima.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk alt" id="novidades">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Avisos de exemplo</p><h2>O que você receberia no celular.</h2></div>
+      <div class="news">
+        <div class="nw"><div class="im"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg></div><div class="bd"><span class="tg">Alarme</span><h3>Hora de sair: 06:44</h3><p>O ônibus 003 passa no ponto às 06:54. A caminhada leva 8 min.</p></div></div>
+        <div class="nw"><div class="im b"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01"/></svg></div><div class="bd"><span class="tg">Desvio</span><h3>Linha 003 · Desvio de itinerário</h3><p>Obra na Av. José Falcão. Embarque duas quadras adiante.</p></div></div>
+        <div class="nw"><div class="im c"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 21a2 2 0 0 0 4 0"/></svg></div><div class="bd"><span class="tg">Aproximação</span><h3>Ônibus a 2 paradas</h3><p>Vá para o ponto. O ônibus chega às 06:54.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="valores">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Planos</p><h2>Comece de graça. Assine para ter rotinas automáticas.</h2></div>
+      <div class="vals">
+        <div class="plan"><h2>Gratuito</h2><p class="price">R$ 0</p><ul><li>Alarme e avisos da viagem de agora</li><li>Você informa o destino a cada uso</li><li>Anúncio depois de escolher o destino</li><li>Alertas das linhas que seguir</li></ul></div>
+        <div class="plan cur"><h2>Premium <span class="pill">Mais completo</span></h2><p class="price">[R$ __/mês, a testar]</p><ul><li>Rotinas salvas, até 20 na demonstração</li><li>Ida e volta no mesmo dia</li><li>Alarme automático todo dia</li><li>Sem anúncios</li></ul></div>
+      </div>
+      <p style="margin-top:18px"><a class="btn" href="#planos">Ver planos na minha conta</a></p>
+    </div>
+  </section>
+
+  <section class="blk alt" id="duvidas">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details><summary>O Ponto Alerta é o aplicativo oficial do transporte de Feira de Santana?</summary><p>Não. É um projeto acadêmico da disciplina Empreendedorismo e Inovação, sem vínculo com a prefeitura, com a SIU ou com as empresas de ônibus.</p></details>
+        <details><summary>Os horários e as linhas são reais?</summary><p>Não. Nesta demonstração os horários, as linhas e as posições dos ônibus são exemplos. Uma versão real dependeria de dados oficiais, obtidos por parceria com a operação do transporte.</p></details>
+        <details><summary>A recarga do cartão funciona de verdade?</summary><p>Não. A recarga é uma simulação, sem cobrança e sem pedir dados de pagamento. Para recarregar o cartão real, use os canais oficiais do transporte.</p></details>
+        <details><summary>Meus dados vão para algum servidor?</summary><p>Não. A conta de demonstração fica só no seu navegador, com a senha protegida por hash. Mesmo assim, não use uma senha que você usa em outros lugares.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="contato">
+    <div class="wrap">
+      <div class="gate">
+        <div>
+          <h2>Planos e recarga do cartão ficam na sua conta.</h2>
+          <p>Crie uma conta de demonstração para ver os planos Gratuito e Premium, simular a recarga do cartão e abrir o aplicativo no computador.</p>
+        </div>
+        <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn amber" href="#cadastro">Criar conta</a>
+          <a class="btn line-w" href="#entrar">Entrar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ENTRAR -->
+<div id="v-entrar" hidden>
+  <div class="authbox"><div class="panel">
+    <h1>Entrar</h1>
+    <p class="sub" id="e-note">Acesse os planos e a recarga do cartão.</p>
+    <form id="f-login" novalidate>
+      <div class="field"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="l-pw">Senha</label><div class="pw"><input id="l-pw" type="password" autocomplete="current-password" required><button class="btn ghost" type="button" data-toggle="l-pw" aria-label="Mostrar ou ocultar a senha">Mostrar</button></div></div>
+      <p class="msg" id="l-msg" role="alert" aria-live="polite"></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p class="alt-link">Ainda não tem conta? <a href="#cadastro">Criar conta</a></p>
+  </div></div>
+</div>
+
+<!-- CADASTRO -->
+<div id="v-cadastro" hidden>
+  <div class="authbox"><div class="panel">
+    <h1>Criar conta</h1>
+    <p class="sub">Conta de demonstração. Os dados ficam só neste navegador e não vão para nenhum servidor.</p>
+    <form id="f-reg" novalidate>
+      <div class="field"><label for="r-name">Nome</label><input id="r-name" type="text" autocomplete="name" maxlength="60" required></div>
+      <div class="field"><label for="r-email">E-mail</label><input id="r-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="r-pw">Senha</label><div class="pw"><input id="r-pw" type="password" autocomplete="new-password" required><button class="btn ghost" type="button" data-toggle="r-pw" aria-label="Mostrar ou ocultar a senha">Mostrar</button></div><span class="hint">Pelo menos 8 caracteres. Não use uma senha que você usa em outros lugares.</span></div>
+      <label class="check"><input id="r-ok" type="checkbox"><span>Entendo que é uma demonstração acadêmica, sem pagamento real e sem vínculo com o transporte público.</span></label>
+      <p class="msg" id="r-msg" role="alert" aria-live="polite"></p>
+      <button class="btn" type="submit">Criar conta</button>
+    </form>
+    <p class="alt-link">Já tem conta? <a href="#entrar">Entrar</a></p>
+  </div></div>
+</div>
+
+<!-- ÁREA DO USUÁRIO -->
+<div id="v-area" hidden>
+  <div class="wrap area">
+    <div class="area-head">
+      <div><h1 id="a-hello">Sua área</h1><p>Planos, recarga do cartão e dados da conta.</p></div>
+    </div>
+    <div class="appbox">
+      <p><b>Aplicativo para computador.</b> Hora de sair, mapa, rotinas (até 20 no Premium), alertas de linhas, plano gratuito com destino e anúncio, plano e cartão simulado. Use a mesma conta.</p>
+      <button class="btn sm" type="button" id="open-app">Abrir o aplicativo</button>
+    </div>
+    <nav class="tabs" aria-label="Área do usuário">
+      <a href="#planos" id="t-planos">Planos</a>
+      <a href="#recarga" id="t-recarga">Recarga do cartão</a>
+      <a href="#conta" id="t-conta">Conta</a>
+    </nav>
+
+    <div id="p-planos" hidden>
+      <div class="cols2" id="plans"></div>
+      <p class="note" style="margin-top:14px">A assinatura é simulada: nenhuma cobrança é feita. O limite de 20 rotinas vale para a demonstração.</p>
+    </div>
+
+    <div id="p-recarga" hidden>
+      <div class="cols2">
+        <div style="display:grid;gap:16px;align-content:start">
+          <div id="card-box"></div>
+          <div id="hist-box"></div>
+        </div>
+        <div class="panel" id="rech-panel">
+          <h2 style="font-size:22px">Recarregar o cartão</h2>
+          <form id="f-rech" novalidate>
+            <div class="field"><span class="lab" id="am-l">Valor</span>
+              <div class="amounts" role="group" aria-labelledby="am-l" id="amounts"></div>
+              <div style="margin-top:8px"><label for="am-c" class="note">Ou digite outro valor (de R$ 5 a R$ 200)</label><input id="am-c" type="number" inputmode="numeric" min="5" max="200" step="1" placeholder="Outro valor, em reais"></div>
+            </div>
+            <div class="field"><span class="lab" id="pm-l">Forma de pagamento (simulada)</span>
+              <div class="radios" role="radiogroup" aria-labelledby="pm-l">
+                <label><input type="radio" name="pm" value="Pix" checked> Pix</label>
+                <label><input type="radio" name="pm" value="Cartão de crédito"> Cartão de crédito</label>
+              </div>
+              <span class="hint">Nenhum dado de pagamento é pedido nem guardado.</span>
+            </div>
+            <p class="msg" id="rc-msg" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit" id="rc-btn">Recarregar (simulado)</button>
+          </form>
+          <p class="note">Esta recarga é uma simulação do projeto e não credita saldo no cartão real. Para recarregar o cartão de verdade, use os canais oficiais do transporte de Feira de Santana.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-conta" hidden>
+      <div class="panel" style="max-width:520px">
+        <h2 style="font-size:22px">Dados da conta</h2>
+        <dl class="dl"><dt>Nome</dt><dd id="c-name"></dd><dt>E-mail</dt><dd id="c-email"></dd><dt>Plano</dt><dd id="c-plan"></dd></dl>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn ghost" type="button" id="c-out">Sair</button>
+          <button class="btn danger" type="button" id="c-del">Excluir conta de demonstração</button>
+        </div>
+        <p class="msg" id="c-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="appov" id="appov" hidden><div class="bar"><span id="appov-msg">Aplicativo Ponto Alerta</span><button class="btn sm ghost" type="button" id="appov-close">Voltar ao site</button></div><iframe id="appov-fr" title="Aplicativo Ponto Alerta"></iframe></div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><p><b>Ponto Alerta</b></p><p style="margin-top:6px">Alarme e aviso para pegar o ônibus em Feira de Santana. Projeto da disciplina Empreendedorismo e Inovação, IFBA Feira de Santana.</p></div>
+      <div><h4>Conhecer</h4><a href="#calcular">Conceito</a><a href="#recursos">Recursos</a><a href="#como-funciona">Como funciona</a></div>
+      <div><h4>Para você</h4><a href="#linhas">Linhas</a><a href="#valores">Planos</a><a href="#duvidas">Dúvidas</a></div>
+      <div><h4>Conta</h4><a href="#entrar">Entrar</a><a href="#cadastro">Criar conta</a><a href="#recarga">Recarga (simulada)</a></div>
+    </div>
+    <p class="note" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">Horários e linhas mostrados são exemplos. Este projeto não usa dados nem marcas da SIU ou do transporte público.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ids = ['c-arr', 'c-ride', 'c-walk', 'c-late'], o = document.getElementById('c-out2'), sub = document.getElementById('c-sub');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function calc() {
+    var v = document.getElementById('c-arr').value, m = /^(\d{2}):(\d{2})$/.exec(v);
+    var ride = +document.getElementById('c-ride').value, walk = +document.getElementById('c-walk').value, late = +document.getElementById('c-late').value;
+    if (!m || isNaN(ride) || isNaN(walk) || isNaN(late)) { o.textContent = '--:--'; sub.textContent = 'Preencha os campos.'; return; }
+    var t = (+m[1]) * 60 + (+m[2]) - ride - late - walk - 2; if (t < 0) t += 1440;
+    o.textContent = pad(Math.floor(t / 60)) + ':' + pad(t % 60);
+    sub.textContent = 'Caminhada de ' + walk + ' min, viagem de ' + ride + ' min' + (late ? ', com atraso de ' + late + ' min' : '') + '.';
+  }
+  ids.forEach(function (i) { document.getElementById(i).addEventListener('input', calc); });
+  document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); });
+  calc();
+  var ov = document.getElementById('appov'), fr = document.getElementById('appov-fr'), msg = document.getElementById('appov-msg'), loaded = false;
+  document.getElementById('appov-close').addEventListener('click', function () { ov.hidden = true; document.body.style.overflow = ''; });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#open-app'); if (!b) return;
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+    if (loaded) return; msg.textContent = 'Carregando o aplicativo...';
+    fetch('app.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { fr.srcdoc = t; loaded = true; msg.textContent = 'Aplicativo Ponto Alerta'; })
+      .catch(function () { ov.hidden = true; document.body.style.overflow = ''; window.open('app.html', '_blank'); });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  /* ---------- Armazenamento (com reserva em memória) ---------- */
+  var mem = {};
+  function lsGet(k) { try { var v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) {} return mem[k] === undefined ? null : mem[k]; }
+  function lsSet(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  function users() { return lsGet('pa.users') || {}; }
+  function saveUsers(u) { lsSet('pa.users', u); }
+  function me() { var e = lsGet('pa.session'); var u = users(); return e && u[e] ? u[e] : null; }
+  function saveMe(u) { var all = users(); all[u.email] = u; saveUsers(all); }
+
+  /* ---------- Utilidades ---------- */
+  function $(s) { return document.querySelector(s); }
+  var BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function randHex(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return hex(a); }
+  function derive(pw, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 120000, hash: 'SHA-256' }, k, 256);
+    }).then(hex);
+  }
+  function msg(el, text, kind) { el.textContent = text || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || 'por aqui'; }
+
+  /* ---------- Cabeçalho ---------- */
+  function renderActs() {
+    var u = me(), h = $('#acts');
+    h.innerHTML = '';
+    function a(t, href, cls) { var x = document.createElement('a'); x.className = 'btn sm ' + cls; x.href = href; x.textContent = t; h.appendChild(x); return x; }
+    if (u) {
+      a('Minha área', '#planos', '');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm ghost'; b.textContent = 'Sair'; b.addEventListener('click', logout); h.appendChild(b);
+    } else { a('Entrar', '#entrar', 'ghost'); a('Criar conta', '#cadastro', ''); }
+  }
+  function logout() { lsDel('pa.session'); renderActs(); location.hash = ''; route(); }
+
+  /* ---------- Rotas por hash ---------- */
+  var next = null, SECS = { conceito: 1, calcular: 1, recursos: 1, linhas: 1, 'como-funciona': 1, novidades: 1, valores: 1, duvidas: 1, contato: 1 };
+  function show(id) { ['home', 'entrar', 'cadastro', 'area'].forEach(function (v) { $('#v-' + v).hidden = v !== id; }); }
+  function route() {
+    var h = (location.hash || '').replace('#', ''), u = me();
+    renderActs();
+    if (h === 'entrar' || h === 'cadastro') {
+      if (u) { location.hash = 'planos'; return; }
+      show(h); window.scrollTo(0, 0);
+      if (h === 'entrar') $('#e-note').textContent = next ? 'Entre para acessar os planos e a recarga do cartão.' : 'Acesse os planos e a recarga do cartão.';
+    } else if (h === 'planos' || h === 'recarga' || h === 'conta') {
+      if (!u) { next = h; location.hash = 'entrar'; return; }
+      show('area'); window.scrollTo(0, 0); renderArea(u, h);
+    } else {
+      show('home');
+      if (SECS[h]) { var el = document.getElementById(h); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- Cadastro e login ---------- */
+  document.querySelectorAll('[data-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = document.getElementById(b.getAttribute('data-toggle')); var show = i.type === 'password';
+      i.type = show ? 'text' : 'password'; b.textContent = show ? 'Ocultar' : 'Mostrar';
+    });
+  });
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  $('#f-reg').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('#r-msg'), name = $('#r-name').value.trim(), em = $('#r-email').value.trim().toLowerCase(), pw = $('#r-pw').value;
+    if (!name) return msg(m, 'Informe o seu nome.', 'err');
+    if (!EMAIL.test(em)) return msg(m, 'Informe um e-mail válido, como nome@exemplo.com.', 'err');
+    if (pw.length < 8) return msg(m, 'A senha precisa ter pelo menos 8 caracteres.', 'err');
+    if (!$('#r-ok').checked) return msg(m, 'Marque a caixa para confirmar que entendeu que é uma demonstração.', 'err');
+    if (users()[em]) return msg(m, 'Já existe uma conta com este e-mail. Use Entrar.', 'err');
+    if (!window.crypto || !crypto.subtle) return msg(m, 'Este navegador não permite criar a conta de demonstração.', 'err');
+    msg(m, 'Criando a conta…');
+    var salt = randHex(16);
+    derive(pw, salt).then(function (h) {
+      var all = users(); all[em] = { name: name, email: em, salt: salt, hash: h, plan: 'free', card: null, created: Date.now() };
+      saveUsers(all); lsSet('pa.session', em); $('#f-reg').reset(); msg(m, '');
+      location.hash = next || 'planos'; next = null; route();
+    }).catch(function () { msg(m, 'Não foi possível criar a conta. Tente de novo.', 'err'); });
+  });
+  $('#f-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('#l-msg'), em = $('#l-email').value.trim().toLowerCase(), pw = $('#l-pw').value, u = users()[em];
+    if (!EMAIL.test(em) || !pw) return msg(m, 'Informe o e-mail e a senha.', 'err');
+    if (!u) return msg(m, 'E-mail ou senha incorretos.', 'err');
+    msg(m, 'Entrando…');
+    derive(pw, u.salt).then(function (h) {
+      if (h !== u.hash) return msg(m, 'E-mail ou senha incorretos.', 'err');
+      lsSet('pa.session', em); $('#f-login').reset(); msg(m, '');
+      location.hash = next || 'planos'; next = null; route();
+    }).catch(function () { msg(m, 'Não foi possível entrar. Tente de novo.', 'err'); });
+  });
+
+  /* ---------- Área do usuário ---------- */
+  var amount = 20, AMOUNTS = [5, 10, 20, 50];
+  function renderArea(u, tab) {
+    $('#a-hello').textContent = 'Olá, ' + firstName(u.name);
+    ['planos', 'recarga', 'conta'].forEach(function (t) {
+      $('#p-' + t).hidden = t !== tab;
+      var l = $('#t-' + t); if (t === tab) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+    });
+    if (tab === 'planos') renderPlans(u);
+    if (tab === 'recarga') { renderCard(u); renderAmounts(); }
+    if (tab === 'conta') { $('#c-name').textContent = u.name; $('#c-email').textContent = u.email; $('#c-plan').textContent = u.plan === 'premium' ? 'Premium (simulado)' : 'Gratuito'; resetDel(); }
+  }
+  function renderPlans(u) {
+    var prem = u.plan === 'premium';
+    $('#plans').innerHTML =
+      '<div class="plan' + (prem ? '' : ' cur') + '"><h2>Gratuito' + (prem ? '' : '<span class="pill">Seu plano</span>') + '</h2>' +
+      '<p class="price">R$ 0<small>com anúncios de comércio local</small></p><ul>' +
+      '<li>Alarme e avisos para a viagem de agora</li><li>Você informa o destino a cada uso</li><li>Anúncio depois de escolher o destino</li><li>Alertas das linhas que seguir</li></ul>' +
+      (prem ? '<button class="btn ghost" type="button" data-plan="free">Voltar ao gratuito</button>' : '') + '</div>' +
+      '<div class="plan' + (prem ? ' cur' : '') + '"><h2>Premium' + (prem ? '<span class="pill">Seu plano</span>' : '') + '</h2>' +
+      '<p class="price">[R$ __/mês, a testar]<small>preço ainda em teste com usuários</small></p><ul>' +
+      '<li>Rotinas salvas, até 20 na demonstração</li><li>Ida e volta no mesmo dia, como Casa → IFBA e IFBA → Casa</li><li>Alarme automático todo dia</li><li>Sem anúncios</li><li>Tudo do plano gratuito</li></ul>' +
+      (prem ? '' : '<button class="btn" type="button" data-plan="premium">Assinar Premium (simulado)</button>') + '</div>';
+    document.querySelectorAll('#plans [data-plan]').forEach(function (b) {
+      b.addEventListener('click', function () { var x = me(); x.plan = b.getAttribute('data-plan'); saveMe(x); renderPlans(x); });
+    });
+  }
+  function fmtNum(n) { return n.replace(/(\d{4})(?=\d)/g, '$1 '); }
+  function renderCard(u) {
+    var box = $('#card-box');
+    if (!u.card) {
+      box.innerHTML = '<div class="panel"><h2 style="font-size:22px">Cartão do transporte</h2><p class="sub">Vincule um cartão de demonstração para simular a recarga. Não digite o número de um cartão real.</p><button class="btn" type="button" id="card-new">Gerar cartão de demonstração</button></div>';
+      $('#card-new').addEventListener('click', function () {
+        var a = new Uint32Array(3); crypto.getRandomValues(a);
+        var n = ''; for (var i = 0; i < 3; i++) n += ('0000' + (a[i] % 10000)).slice(-4);
+        var x = me(); x.card = { number: n, balance: 0, history: [] }; saveMe(x); renderCard(x);
+      });
+    } else {
+      box.innerHTML = '<div class="cardvis"><span class="demo">CARTÃO DE DEMONSTRAÇÃO</span><div><div class="lab">Número</div><div class="n">' + fmtNum(u.card.number) + '</div></div><div><div class="lab">Saldo</div><div class="bal" id="bal"></div></div></div>';
+      $('#bal').textContent = BRL.format(u.card.balance);
+    }
+    var hb = $('#hist-box');
+    if (u.card && u.card.history.length) {
+      hb.innerHTML = '<h3 style="font-size:18px;margin-bottom:10px">Recargas</h3><ul class="hist" id="hist"></ul>';
+      var ul = $('#hist');
+      u.card.history.forEach(function (r) {
+        var li = document.createElement('li'), l = document.createElement('span'), v = document.createElement('b');
+        l.className = 'm'; l.textContent = new Date(r.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + ' · ' + r.method + ' (simulado)';
+        v.textContent = '+ ' + BRL.format(r.value); li.appendChild(l); li.appendChild(v); ul.appendChild(li);
+      });
+    } else hb.innerHTML = '';
+    $('#rech-panel').style.opacity = u.card ? '1' : '.6';
+    $('#rc-btn').disabled = !u.card;
+  }
+  function renderAmounts() {
+    var h = $('#amounts'); h.innerHTML = '';
+    AMOUNTS.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = BRL.format(v).replace(',00', '');
+      b.setAttribute('aria-pressed', String(amount === v && !$('#am-c').value));
+      b.addEventListener('click', function () { amount = v; $('#am-c').value = ''; renderAmounts(); });
+      h.appendChild(b);
+    });
+  }
+  $('#am-c').addEventListener('input', function () { renderAmounts(); });
+  $('#f-rech').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('#rc-msg'), u = me(); if (!u || !u.card) return msg(m, 'Gere o cartão de demonstração antes de recarregar.', 'err');
+    var c = $('#am-c').value, v = c ? Number(c) : amount;
+    if (!isFinite(v) || v < 5 || v > 200 || Math.floor(v) !== v) return msg(m, 'Informe um valor inteiro entre R$ 5 e R$ 200.', 'err');
+    var method = document.querySelector('input[name="pm"]:checked').value;
+    $('#rc-btn').disabled = true; msg(m, 'Processando o pagamento simulado…');
+    setTimeout(function () {
+      var x = me(); x.card.balance += v; x.card.history.unshift({ at: Date.now(), value: v, method: method }); x.card.history = x.card.history.slice(0, 30);
+      saveMe(x); renderCard(x); $('#am-c').value = ''; renderAmounts();
+      msg(m, 'Recarga simulada de ' + BRL.format(v) + ' concluída. Nenhuma cobrança foi feita.', 'ok');
+    }, 900);
+  });
+  var delArmed = false;
+  function resetDel() { delArmed = false; $('#c-del').textContent = 'Excluir conta de demonstração'; msg($('#c-msg'), ''); }
+  $('#c-out').addEventListener('click', logout);
+  $('#c-del').addEventListener('click', function () {
+    if (!delArmed) { delArmed = true; this.textContent = 'Clique de novo para excluir'; msg($('#c-msg'), 'A conta, o plano e o cartão de demonstração serão apagados deste navegador.'); return; }
+    var u = me(), all = users(); if (u) delete all[u.email]; saveUsers(all); lsDel('pa.session'); location.hash = ''; route();
+  });
+
+  route();
+})();
+</script>
+
+</body>
+</html>
